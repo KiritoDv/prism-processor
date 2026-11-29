@@ -847,13 +847,18 @@ void prism::Processor::evaluate_node(std::shared_ptr<std::vector<std::shared_ptr
                 evaluate_node(ifNode.children);
                 continue;
             } else if (!ifNode.elseIfs.empty()) {
+                bool taken = false;
                 for (const auto& node : ifNode.elseIfs) {
                     auto elseIf = std::get<prism::ElseIfNode>(node->node);
                     condition = evaluate(elseIf.condition);
                     if ((is_type(condition, int) && std::get<int>(condition) == 1)) {
                         evaluate_node(elseIf.children);
-                        return;
+                        taken = true;
+                        break;
                     }
+                }
+                if (taken) {
+                    continue;
                 }
             }
 
