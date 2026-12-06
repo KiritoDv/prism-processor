@@ -92,7 +92,7 @@ void prism::Processor::load(const std::string& data) {
 }
 
 template <typename T> prism::ContextTypes read_array(prism::Processor* proc, prism::ast::ArrayAccessNode& array) {
-    auto var = proc->getTypes().at(array.name->name);
+    auto var = proc->getType(array.name->name);
     if (!is_type(var, prism::MTDArray<T>)) {
         throw prism::SyntaxError(array.name->name + " is not an array");
     }
