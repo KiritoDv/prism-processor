@@ -195,6 +195,10 @@ class Processor {
     ContextTypes evaluate(const std::shared_ptr<prism::ast::ASTNode>& node);
     void evaluate_node(std::shared_ptr<std::vector<std::shared_ptr<prism::Node>>>& children);
     std::string process();
+    const ContextTypes& getType(const std::string& name) const {
+        return m_items.at(name);
+    }
+
     ContextItems getTypes() {
         return this->m_items;
     }
